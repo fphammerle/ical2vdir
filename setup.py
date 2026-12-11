@@ -42,7 +42,6 @@ setuptools.setup(
         "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
         "Operating System :: OS Independent",
         # .github/workflows/python.yml
-        "Programming Language :: Python :: 3.10",
         "Programming Language :: Python :: 3.11",
         "Programming Language :: Python :: 3.12",
         "Programming Language :: Python :: 3.13",
@@ -54,7 +53,7 @@ setuptools.setup(
         ]
     },
     # >=3.9 type hint dict[…] (PEP585)
-    python_requires=">=3.10",  # python<3.10 untested
+    python_requires=">=3.11",  # python<3.11 untested
     install_requires=["icalendar>=4,<7"],
     setup_requires=["setuptools_scm"],
     tests_require=["pytest"],
