@@ -18,4 +18,9 @@ pytest-cov = "*"
 [requires]
 python_version = "3"
 
+# TODO replace Pipfile.lock with a PEP 751 pylock.toml (https://peps.python.org/pep-0751/)
+# once dependabot supports it (https://github.com/dependabot/dependabot-core/issues/12094)
+#[pipenv]
+#lock_format = "pylock"
+
 # Pipfile syntax: https://github.com/pypa/pipfile#pipfile
