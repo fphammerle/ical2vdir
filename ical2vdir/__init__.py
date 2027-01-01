@@ -77,6 +77,10 @@ def _events_equal(
                 prop_b,
             )
             return False
+    for key in event_b:
+        if key != "DTSTAMP" and key not in event_a:
+            _LOGGER.debug("%s: removed key %s", event_a["UID"], key)
+            return False
     return True
 
 

@@ -26,6 +26,11 @@
   e.g. `Co-Authored-By: Claude Sonnet 4.6 <noreply@anthropic.com>`
   (see https://web.archive.org/web/20261016172400/https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors)
 - Do **not** include a `Claude-Session:` line — the session URL is private.
+- When a commit is based on a template someone else provided (e.g. an issue report including a
+  proposed fix or test), give credit **without being asked**: add a
+  `Co-Authored-By: <login> <<account id>+<login>@users.noreply.github.com>` line for its author
+  (`user.login` & `user.id` of the issue in GitHub's API), and reference author and source in the
+  commit message body. This applies to **every** pull request based on the template.
 - Explain **why**, not what — don't restate in prose what's already obvious from `git diff` of
   the commit (e.g. "add a notice to the README", "update section X").
 - When content is copied or adapted from another repository, reference the sources with full
@@ -38,6 +43,8 @@
 - CI / build tooling changes (e.g. GitHub Actions workflows, `dependabot.yml`) are not
   user-facing → no entry needed.
 - Test tooling changes (e.g. `Pipfile`, `Pipfile.lock`) are not user-facing → no entry needed.
+- When an entry is based on someone else's contribution (e.g. a fix proposed in an issue), credit
+  its author in brackets at the end of the entry: `(@<login>, <issue or pull request url>)`.
 - CI checks all links in `CHANGELOG.md` with `blinkcheck` — only add URLs that are reachable.
 - Wording for Python version support: `declare compatibility with \`python3.X\`` (under
   `### Added`), `compatibility with \`python3.X\`` (under `### Removed`)
