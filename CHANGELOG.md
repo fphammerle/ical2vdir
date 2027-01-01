@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 - compatibility with `python3.10`
 
+### Fixed
+- update existing events and tasks when a property such as `LOCATION` is removed
+  (@ma3203947426, https://github.com/fphammerle/ical2vdir/issues/304)
+
 ## [2.1.0] - 2026-02-08
 ### Added
 - support for tasks (`VTODO`)

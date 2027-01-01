@@ -141,12 +141,8 @@ def test__sync_event_update(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     )
 
 
-@pytest.mark.xfail(
-    reason="https://github.com/fphammerle/ical2vdir/issues/304",
-    raises=AssertionError,
-    strict=True,
-)
 def test__sync_event_removed_location(tmp_path: pathlib.Path) -> None:
+    # https://github.com/fphammerle/ical2vdir/issues/304
     event = icalendar.cal.Event.from_ical(
         re.sub(
             rb"^LOCATION:\r$",
