@@ -169,6 +169,50 @@ def test__sync_event_removed_location(tmp_path: pathlib.Path) -> None:
     assert ics_path.read_bytes() == event.to_ical()
 
 
+_ALARM_EVENT_ICAL = _normalize_ical(b"""BEGIN:VEVENT
+DTSTART:20170101T210000Z
+DTEND:20170101T220000Z
+DTSTAMP:20170101T210000Z
+UID:123@example.com
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:test
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+""")
+_NO_ALARM_EVENT_ICAL = re.sub(
+    rb"BEGIN:VALARM.*END:VALARM\r\n", b"", _ALARM_EVENT_ICAL, flags=re.DOTALL
+)
+
+
+@pytest.mark.parametrize(
+    ("old_ical", "new_ical"),
+    [
+        pytest.param(_NO_ALARM_EVENT_ICAL, _ALARM_EVENT_ICAL, id="added"),
+        pytest.param(_ALARM_EVENT_ICAL, _NO_ALARM_EVENT_ICAL, id="removed"),
+        pytest.param(
+            _ALARM_EVENT_ICAL,
+            _ALARM_EVENT_ICAL.replace(b"TRIGGER:-PT15M", b"TRIGGER:-PT30M"),
+            id="changed",
+        ),
+    ],
+)
+def test__sync_event_alarm(
+    tmp_path: pathlib.Path, old_ical: bytes, new_ical: bytes
+) -> None:
+    old_event = icalendar.cal.Event.from_ical(old_ical)
+    new_event = icalendar.cal.Event.from_ical(new_ical)
+    ics_path = ical2vdir._sync_event(old_event, tmp_path)
+    assert ics_path.read_bytes() == old_event.to_ical()
+    ical2vdir._sync_event(new_event, tmp_path)
+    # expected to fail, as `_events_equal` does not compare subcomponents
+    with pytest.raises(AssertionError):
+        assert ics_path.read_bytes() == new_event.to_ical()
+    # inadvertently still the old state
+    assert ics_path.read_bytes() == old_event.to_ical()
+
+
 def _stat_without_atime(path: pathlib.Path) -> dict[str, typing.Any]:
     # reading a file may update its access time
     stat = path.stat()
