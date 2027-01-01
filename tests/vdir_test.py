@@ -15,11 +15,11 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
-import copy
 import os
 import pathlib
 import re
 import tempfile
+import typing
 import unittest.mock
 
 import icalendar.cal
@@ -169,12 +169,22 @@ def test__sync_event_removed_location(tmp_path: pathlib.Path) -> None:
     assert ics_path.read_bytes() == event.to_ical()
 
 
+def _stat_without_atime(path: pathlib.Path) -> dict[str, typing.Any]:
+    # reading a file may update its access time
+    stat = path.stat()
+    return {
+        name: getattr(stat, name)
+        for name in dir(stat)
+        if name.startswith("st_") and name not in {"st_atime", "st_atime_ns"}
+    }
+
+
 @pytest.mark.parametrize("event_ical", [_SINGLE_EVENT_ICAL])
 def test__sync_event_unchanged(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     event = icalendar.cal.Event.from_ical(event_ical)
     ical2vdir._sync_event(event, tmp_path)
     (ics_path,) = tmp_path.iterdir()
-    old_stat = copy.deepcopy(ics_path.stat())
+    old_stat = _stat_without_atime(ics_path)
     ical2vdir._sync_event(event, tmp_path)
-    assert ics_path.stat() == old_stat
+    assert _stat_without_atime(ics_path) == old_stat
     assert ics_path.read_bytes() == _SINGLE_EVENT_ICAL
