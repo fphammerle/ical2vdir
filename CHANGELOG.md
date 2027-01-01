@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - update existing events and tasks when a property such as `LOCATION` is removed
   ([@ma3203947426](https://github.com/ma3203947426),
   https://github.com/fphammerle/ical2vdir/issues/304)
+- update existing events and tasks when an alarm (`VALARM`) is added, removed or changed
 - require `icalendar>=4.0.3` to fix `AttributeError: module 'icalendar.prop' has no attribute
   'vCategory'` (when updating existing items)
 

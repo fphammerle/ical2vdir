@@ -81,6 +81,13 @@ def _events_equal(
         if key != "DTSTAMP" and key not in event_a:
             _LOGGER.debug("%s: removed key %s", event_a["UID"], key)
             return False
+    # Comparing serialized subcomponents ("VALARM") instead of calling `_events_equal`
+    # recursively, as the latter requires a UID, which alarms usually do not have.
+    if [c.to_ical() for c in event_a.subcomponents] != [
+        c.to_ical() for c in event_b.subcomponents
+    ]:
+        _LOGGER.debug("%s: subcomponents differ", event_a["UID"])
+        return False
     return True
 
 

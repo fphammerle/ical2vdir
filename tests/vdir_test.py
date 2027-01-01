@@ -206,11 +206,7 @@ def test__sync_event_alarm(
     ics_path = ical2vdir._sync_event(old_event, tmp_path)
     assert ics_path.read_bytes() == old_event.to_ical()
     ical2vdir._sync_event(new_event, tmp_path)
-    # expected to fail, as `_events_equal` does not compare subcomponents
-    with pytest.raises(AssertionError):
-        assert ics_path.read_bytes() == new_event.to_ical()
-    # inadvertently still the old state
-    assert ics_path.read_bytes() == old_event.to_ical()
+    assert ics_path.read_bytes() == new_event.to_ical()
 
 
 def _stat_without_atime(path: pathlib.Path) -> dict[str, typing.Any]:
@@ -223,7 +219,7 @@ def _stat_without_atime(path: pathlib.Path) -> dict[str, typing.Any]:
     }
 
 
-@pytest.mark.parametrize("event_ical", [_SINGLE_EVENT_ICAL])
+@pytest.mark.parametrize("event_ical", [_SINGLE_EVENT_ICAL, _ALARM_EVENT_ICAL])
 def test__sync_event_unchanged(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     event = icalendar.cal.Event.from_ical(event_ical)
     ical2vdir._sync_event(event, tmp_path)
@@ -231,4 +227,4 @@ def test__sync_event_unchanged(tmp_path: pathlib.Path, event_ical: bytes) -> Non
     old_stat = _stat_without_atime(ics_path)
     ical2vdir._sync_event(event, tmp_path)
     assert _stat_without_atime(ics_path) == old_stat
-    assert ics_path.read_bytes() == _SINGLE_EVENT_ICAL
+    assert ics_path.read_bytes() == event_ical
