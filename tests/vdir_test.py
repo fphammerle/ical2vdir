@@ -18,6 +18,7 @@
 import copy
 import os
 import pathlib
+import re
 import tempfile
 import unittest.mock
 
@@ -138,6 +139,27 @@ def test__sync_event_update(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     assert ics_path.read_bytes() == _SINGLE_EVENT_ICAL.replace(
         b"party", b"party suffix"
     )
+
+
+@pytest.mark.xfail(
+    reason="https://github.com/fphammerle/ical2vdir/issues/304",
+    raises=AssertionError,
+    strict=True,
+)
+def test__sync_event_removed_location(tmp_path: pathlib.Path) -> None:
+    event = icalendar.cal.Event.from_ical(
+        re.sub(
+            rb"^LOCATION:\r$",
+            b"LOCATION:Room 21\r",
+            _SINGLE_EVENT_ICAL,
+            flags=re.MULTILINE,
+        )
+    )
+    ics_path = ical2vdir._sync_event(event, tmp_path)
+    assert b"LOCATION:Room 21\r\n" in ics_path.read_bytes()
+    del event["LOCATION"]
+    ical2vdir._sync_event(event, tmp_path)
+    assert ics_path.read_bytes() == event.to_ical()
 
 
 @pytest.mark.parametrize("event_ical", [_SINGLE_EVENT_ICAL])
