@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 - compatibility with `python3.10`
+- compatibility with [icalendar](https://pypi.org/project/icalendar/) v4.0.0, v4.0.1 & v4.0.2
+  (support was limited to creating items; updating existing items failed, see "Fixed")
 
 ### Fixed
 - update existing events and tasks when a property such as `LOCATION` is removed
