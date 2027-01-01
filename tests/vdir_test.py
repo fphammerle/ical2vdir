@@ -140,9 +140,11 @@ def test__sync_event_create(tmp_path: pathlib.Path, event_ical: bytes) -> None:
 def test__sync_event_update(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     event = icalendar.cal.Event.from_ical(event_ical)
     ical2vdir._sync_event(event, tmp_path)
+    assert isinstance(event["SUMMARY"], icalendar.prop.vText)  # for mypy
     event["SUMMARY"] += " suffix"
     ical2vdir._sync_event(event, tmp_path)
     (ics_path,) = tmp_path.iterdir()
+    assert isinstance(event["UID"], icalendar.prop.vText)  # for mypy
     assert ics_path.name == event["UID"] + ".ics"
     assert ics_path.read_bytes() == _SINGLE_EVENT_ICAL.replace(
         b"party", b"party suffix"
