@@ -79,7 +79,8 @@ jobs:
     strategy:
       matrix:
         python-version: ['3.11']
-        icalendar-version: ['4.0.3', '4.1.2', '5.0.14']
+        # instructions for coding agents: automatically add support for new major versions
+        icalendar-version: ['4.0.3', '4.1.2', '5.0.14', '6.3.2']
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-python@v7

@@ -82,6 +82,7 @@ def test__main_create_all_recurrence_id_date(
     assert isinstance(event, icalendar.cal.Event)
     assert event["UID"] == "b0fea373-389b-48d5-b739-9de3e298f555"
     assert event["SUMMARY"] == "second"
+    assert isinstance(event["RECURRENCE-ID"], icalendar.prop.vDDDTypes)  # for mypy
     assert event["RECURRENCE-ID"].dt == datetime.date(2026, 2, 1)
 
 
@@ -105,6 +106,7 @@ def test__main_create_all_tasks(
     assert isinstance(task, icalendar.cal.Todo)
     assert task["UID"] == "1e6554b1-7ec6-4b58-9688-1dd141ea22cd"
     assert task["SUMMARY"] == "test 2"
+    assert isinstance(task["DUE"], icalendar.prop.vDDDTypes)  # for mypy
     assert task["DUE"].dt == datetime.date(2026, 2, 9)
 
 

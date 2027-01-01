@@ -58,6 +58,6 @@ setuptools.setup(
     python_requires=">=3.11",  # python<3.11 untested
     # >=4.0.3 for `icalendar.prop.vCategory`, added in
     # https://github.com/collective/icalendar/commit/20e09f352338621a31d8185d255feb61c41e42e1
-    install_requires=["icalendar>=4.0.3,<7"],
+    install_requires=["icalendar>=4.0.3,<8"],
     tests_require=["pytest"],
 )

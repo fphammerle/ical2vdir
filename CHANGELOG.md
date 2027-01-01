@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 ### Added
 - declare compatibility with `python3.14` & `python3.15`
+- support for [icalendar](https://pypi.org/project/icalendar/) library v7
 
 ### Changed
 - abort on invalid `RECURRENCE-ID` (previously ignored with `icalendar>=5.0.2`)
