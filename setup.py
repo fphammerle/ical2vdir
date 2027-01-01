@@ -56,6 +56,8 @@ setuptools.setup(
     },
     # >=3.9 type hint dict[…] (PEP585)
     python_requires=">=3.11",  # python<3.11 untested
-    install_requires=["icalendar>=4,<7"],
+    # >=4.0.3 for `icalendar.prop.vCategory`, added in
+    # https://github.com/collective/icalendar/commit/20e09f352338621a31d8185d255feb61c41e42e1
+    install_requires=["icalendar>=4.0.3,<7"],
     tests_require=["pytest"],
 )

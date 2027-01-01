@@ -79,7 +79,7 @@ jobs:
     strategy:
       matrix:
         python-version: ['3.11']
-        icalendar-version: ['4.1.2', '5.0.14']
+        icalendar-version: ['4.0.3', '4.1.2', '5.0.14']
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-python@v7
