@@ -119,6 +119,14 @@ def test__event_vdir_filename(event_ical: bytes, expected_filename: str) -> None
     assert ical2vdir._event_vdir_filename(event) == expected_filename
 
 
+def test__event_vdir_filename_invalid_recurrence_id() -> None:
+    event = icalendar.cal.Event.from_ical(
+        "BEGIN:VEVENT\nUID:123@example.com\nRECURRENCE-ID:invalid\nEND:VEVENT\n"
+    )
+    with pytest.raises(ValueError, match=r"^123@example\.com: invalid RECURRENCE-ID$"):
+        ical2vdir._event_vdir_filename(event)
+
+
 @pytest.mark.parametrize("event_ical", [_SINGLE_EVENT_ICAL])
 def test__sync_event_create(tmp_path: pathlib.Path, event_ical: bytes) -> None:
     event = icalendar.cal.Event.from_ical(event_ical)

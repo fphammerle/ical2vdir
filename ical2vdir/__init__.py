@@ -96,6 +96,13 @@ def _event_vdir_filename(event: icalendar.cal.Component) -> str:
     # > Programs may choose to store additional metadata in that filename, [...]
     # https://vdirsyncer.readthedocs.io/en/stable/vdir.html#basic-structure
     output_filename = str(event["UID"])
+    # On invalid values, icalendar v4.0.3 to v5.0.1 set the property to `None`,
+    # v5.0.2 to v6.3.2 omit the property:
+    # https://github.com/collective/icalendar/commit/26a1f88400ddcc4692dd39a8081bfcc77edc099b
+    # Since v3.9.2, icalendar appends parsing errors to `errors`:
+    # https://github.com/collective/icalendar/commit/70a7b5a16748afbf0d48ca180c2b7613fdd7e7d0
+    if any(prop_name == "RECURRENCE-ID" for prop_name, _ in event.errors):
+        raise ValueError(f"{event['UID']}: invalid RECURRENCE-ID")
     if "RECURRENCE-ID" in event:
         recurrence_id = event["RECURRENCE-ID"]
         if isinstance(recurrence_id.dt, datetime.datetime):
