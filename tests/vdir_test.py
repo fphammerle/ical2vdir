@@ -119,26 +119,7 @@ def test__event_vdir_filename(event_ical: bytes, expected_filename: str) -> None
     assert ical2vdir._event_vdir_filename(event) == expected_filename
 
 
-@pytest.mark.parametrize(
-    "prop_name",
-    [
-        "RECURRENCE-ID",
-        pytest.param(
-            "recurrence-id",
-            # broken by adding `name` instead of `uname` (upper case) to `errors`:
-            # https://github.com/PyCalendar/icalendar/commit/53168e94499250fa4be3f33645488c9c38db422f#diff-2d53f355ae69458d028bde3263d693d0d3ae583870105f7861ccbb0c70a0ae1cL461
-            # fixed by passing `uname` to `handle_property`, which adds it to `errors`:
-            # https://github.com/PyCalendar/icalendar/commit/1042ecc3cb4435f3adba6cf158be75fa722f1e86#diff-5292bcd191ffcf6524775bf42a6d3f0db5d54a1dc1b6275f08545a8872550a69R121
-            marks=pytest.mark.xfail(
-                icalendar.__version__.startswith("7.0."),
-                reason="icalendar v7.0.0 to v7.0.3 do not convert"
-                " the property name in `errors` to upper case",
-                raises=AssertionError,
-                strict=True,
-            ),
-        ),
-    ],
-)
+@pytest.mark.parametrize("prop_name", ["RECURRENCE-ID", "recurrence-id"])
 def test__event_vdir_filename_invalid_recurrence_id(prop_name: str) -> None:
     event = icalendar.cal.Event.from_ical(
         f"BEGIN:VEVENT\nUID:123@example.com\n{prop_name}:invalid\nEND:VEVENT\n"

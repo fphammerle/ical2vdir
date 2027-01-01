@@ -103,7 +103,15 @@ def _event_vdir_filename(event: icalendar.cal.Component) -> str:
     # https://github.com/collective/icalendar/commit/e0da2b57158817ae6770aff03dcd1d5838a60d6e
     # Since v3.9.2, icalendar appends parsing errors to `errors`:
     # https://github.com/collective/icalendar/commit/70a7b5a16748afbf0d48ca180c2b7613fdd7e7d0
-    if any(prop_name == "RECURRENCE-ID" for prop_name, _ in event.errors):
+    # v7.0.0 to v7.0.3 do not convert the property name to upper case,
+    # broken by adding `name` instead of `uname` (upper case) to `errors`:
+    # https://github.com/PyCalendar/icalendar/commit/53168e94499250fa4be3f33645488c9c38db422f#diff-2d53f355ae69458d028bde3263d693d0d3ae583870105f7861ccbb0c70a0ae1cL461
+    # fixed by passing `uname` to `handle_property`, which adds it to `errors`:
+    # https://github.com/PyCalendar/icalendar/commit/1042ecc3cb4435f3adba6cf158be75fa722f1e86#diff-5292bcd191ffcf6524775bf42a6d3f0db5d54a1dc1b6275f08545a8872550a69R121
+    if any(
+        prop_name and prop_name.upper() == "RECURRENCE-ID"
+        for prop_name, _ in event.errors
+    ):
         raise ValueError(f"{event['UID']}: invalid RECURRENCE-ID")
     if "RECURRENCE-ID" in event:
         recurrence_id = event["RECURRENCE-ID"]
