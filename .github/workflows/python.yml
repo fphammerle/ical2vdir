@@ -79,7 +79,14 @@ jobs:
     strategy:
       matrix:
         python-version: ['3.11']
-        icalendar-version: ['4.0.3', '4.1.2', '5.0.14']
+        # Coding agents: When a new major version of icalendar is released, add compatibility checks
+        # automatically, without being asked. New major versions may contain breaking changes:
+        # https://github.com/collective/icalendar/blob/c1cad3107b3b2c2a95a60d0ea953d5dece150f2a/docs/reference/versions-branches.rst
+        # - Raise the upper limit in `install_requires` in `setup.py`.
+        # - Upgrade icalendar in `Pipfile.lock`, as the job `tests` uses the version locked there.
+        # - Make sure the list below contains the latest release of every earlier major version.
+        # - Fix incompatibilities, if any, and add tests for them.
+        icalendar-version: ['4.0.3', '4.1.2', '5.0.14', '6.3.2']
     steps:
     - uses: actions/checkout@v7
     - uses: actions/setup-python@v7
