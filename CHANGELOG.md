@@ -8,6 +8,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - declare compatibility with `python3.14` & `python3.15`
 
+### Changed
+- abort on invalid `RECURRENCE-ID` (previously ignored with `icalendar>=5.0.2`)
+
 ### Removed
 - compatibility with `python3.10`
 - compatibility with [icalendar](https://pypi.org/project/icalendar/) v4.0.0, v4.0.1 & v4.0.2
