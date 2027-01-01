@@ -44,7 +44,8 @@
   user-facing → no entry needed.
 - Test tooling changes (e.g. `Pipfile`, `Pipfile.lock`) are not user-facing → no entry needed.
 - When an entry is based on someone else's contribution (e.g. a fix proposed in an issue), credit
-  its author in brackets at the end of the entry: `(@<login>, <issue or pull request url>)`.
+  its author in brackets at the end of the entry, with a hyperlink to the GitHub profile:
+  `([@<login>](https://github.com/<login>), <issue or pull request url>)`.
 - CI checks all links in `CHANGELOG.md` with `blinkcheck` — only add URLs that are reachable.
 - Wording for Python version support: `declare compatibility with \`python3.X\`` (under
   `### Added`), `compatibility with \`python3.X\`` (under `### Removed`)
